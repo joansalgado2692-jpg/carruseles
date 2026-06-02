@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Data Carousel Studio — Carruseles de LinkedIn con IA para analistas</title>
+<meta name="description" content="Genera carruseles de LinkedIn sobre analítica de datos, score, SQL, Python, ML y más. IA con profundidad técnica real."/>
+<meta property="og:title" content="Data Carousel Studio"/>
+<meta property="og:description" content="Carruseles de LinkedIn con IA experta en analítica de datos."/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#111;--paper:#f5f3ec;--accent:#e85d3a;--muted:#6b6b6b;--border:#d4d0c8;--card:#fff;--surface:#f9f7f2}
+body{font-family:'Georgia',serif;background:var(--paper);color:var(--ink);min-height:100vh}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-bottom:1px solid var(--border);background:var(--paper);position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.nav-tabs{display:flex;gap:4px}
+.nav-tab{font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;padding:8px 18px;border:1px solid transparent;cursor:pointer;background:none;color:var(--muted);transition:all .15s}
+.nav-tab.active,.nav-tab:hover{border-color:var(--ink);color:var(--ink)}
+.nav-tab.active{background:var(--ink);color:var(--paper)}
+
+/* PAGES */
+.page{display:none}.page.active{display:block}
+
+/* LANDING */
+.hero{padding:72px 32px 80px;max-width:1000px;margin:0 auto}
+.label-mono{font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+.hero-tag{font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent)}
+h1.display{font-size:clamp(44px,8vw,96px);line-height:.93;font-weight:400;margin:20px 0 28px}
+h1.display em{font-style:normal;color:var(--accent)}
+.hero-p{font-size:18px;color:var(--muted);max-width:580px;line-height:1.6;margin-bottom:36px}
+.btn-primary{background:var(--ink);color:var(--paper);padding:14px 28px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;letter-spacing:.15em;text-transform:uppercase;border:none;cursor:pointer;transition:opacity .15s}
+.btn-primary:hover{opacity:.85}
+.btn-outline{background:none;color:var(--ink);padding:14px 28px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--ink);cursor:pointer;transition:all .15s}
+.btn-outline:hover{background:var(--ink);color:var(--paper)}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid var(--border);border-left:1px solid var(--border);margin:0 32px}
+.feature{padding:28px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.feature-dot{width:10px;height:10px;background:var(--accent);transform:rotate(45deg);margin-bottom:16px}
+.feature h3{font-size:15px;font-weight:700;margin-bottom:8px}
+.feature p{font-size:13px;color:var(--muted);line-height:1.5}
+
+.topics-section{padding:64px 32px;border-top:1px solid var(--border)}
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;border-top:1px solid var(--border);border-left:1px solid var(--border);margin-top:32px}
+.topic-card{padding:20px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);cursor:pointer;transition:all .12s}
+.topic-card:hover{background:var(--ink);color:var(--paper)}
+.topic-card:hover .topic-tag,.topic-card:hover .topic-p{color:rgba(255,255,255,.6)}
+.topic-tag{font-family:'JetBrains Mono','Courier New',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.topic-h{font-size:14px;font-weight:700;margin-bottom:6px}
+.topic-p{font-size:12px;color:var(--muted);line-height:1.4}
+
+footer{border-top:1px solid var(--border);padding:24px 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer span{font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.6}
+
+/* STUDIO */
+.studio-wrap{display:grid;grid-template-columns:360px 1fr;min-height:calc(100vh - 61px)}
+@media(max-width:768px){.studio-wrap{grid-template-columns:1fr}}
+.sidebar{padding:24px;border-right:1px solid var(--border);overflow-y:auto;background:var(--surface)}
+.studio-main{padding:24px;overflow-y:auto}
+
+.form-group{margin-bottom:20px}
+.form-label{font-family:'JetBrains Mono','Courier New',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+textarea,input[type=text],select{width:100%;border:1px solid var(--border);background:var(--card);padding:10px 12px;font-size:13px;font-family:inherit;color:var(--ink);outline:none;border-radius:0;-webkit-appearance:none;appearance:none}
+textarea{resize:none;line-height:1.5}
+textarea:focus,input:focus,select:focus{border-color:var(--ink)}
+
+.api-key-wrap{display:flex;gap:6px}
+.api-key-wrap input{flex:1}
+.btn-sm{padding:8px 12px;font-family:'JetBrains Mono','Courier New',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--border);background:none;cursor:pointer;color:var(--muted);white-space:nowrap;transition:all .12s}
+.btn-sm:hover{border-color:var(--ink);color:var(--ink)}
+
+.suggest-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.btn-suggest{padding:10px;font-family:'JetBrains Mono','Courier New',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--border);background:none;cursor:pointer;color:var(--ink);transition:all .12s}
+.btn-suggest:hover{border-color:var(--ink)}
+.btn-suggest.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn-suggest.dark:hover{opacity:.85}
+.btn-suggest:disabled{opacity:.4;cursor:not-allowed}
+
+.format-row,.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.format-btn{padding:10px 8px;font-family:'JetBrains Mono','Courier New',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--border);background:none;cursor:pointer;color:var(--muted);transition:all .12s;text-align:center}
+.format-btn.active{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.theme-opt{padding:8px 10px;border:1px solid var(--border);cursor:pointer;font-size:10px;font-family:'JetBrains Mono','Courier New',monospace;transition:all .12s;text-align:center;letter-spacing:.05em}
+
+.quick-ideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.idea-chip{font-size:11px;font-family:'JetBrains Mono','Courier New',monospace;padding:5px 10px;border:1px solid var(--border);cursor:pointer;background:none;color:var(--ink);transition:all .12s}
+.idea-chip:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.btn-generate{width:100%;padding:16px;background:var(--ink);color:var(--paper);font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;transition:opacity .15s;margin-top:8px}
+.btn-generate:hover{opacity:.85}
+.btn-generate:disabled{opacity:.5;cursor:not-allowed}
+
+/* STATES */
+.empty-state{border:1px dashed var(--border);padding:64px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:440px}
+.empty-state h3{font-size:22px;font-weight:400;margin:12px 0 8px}
+.empty-state p{font-size:13px;color:var(--muted);max-width:340px;line-height:1.6}
+.loading-state{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:440px;gap:16px}
+.loading-bar{width:200px;height:2px;background:var(--border);overflow:hidden}
+.loading-fill{height:100%;background:var(--accent);animation:loadpulse 1.4s ease-in-out infinite}
+@keyframes loadpulse{0%{width:0;margin-left:0}50%{width:60%;margin-left:20%}100%{width:0;margin-left:100%}}
+
+/* RESULT */
+.research-box{border-left:3px solid var(--accent);padding:16px 20px;background:var(--surface);margin-bottom:20px}
+.research-angle{font-size:15px;font-weight:700;margin:8px 0 0;line-height:1.4}
+.research-text{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}
+.slide-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.slide-thumb{font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;letter-spacing:.15em;padding:8px 14px;border:1px solid var(--border);cursor:pointer;background:none;color:var(--muted);transition:all .12s;white-space:nowrap}
+.slide-thumb.active{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.slide-preview-wrap{border:1px solid var(--border);overflow:hidden;margin-bottom:20px;background:var(--card)}
+.slide-canvas{transform-origin:top left}
+
+.caption-box{border:1px solid var(--border);padding:20px;background:var(--card);margin-bottom:20px}
+.caption-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.caption-hook{font-size:15px;font-weight:700;margin-bottom:10px;line-height:1.4}
+.caption-body{font-size:13px;color:var(--muted);white-space:pre-wrap;line-height:1.6;margin-bottom:10px}
+.caption-cta{font-size:13px;font-weight:700;margin-bottom:12px}
+.caption-tags{font-size:13px;color:var(--accent);line-height:1.8}
+
+.export-row{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.btn-export{padding:10px 18px;font-family:'JetBrains Mono','Courier New',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--ink);background:none;cursor:pointer;color:var(--ink);transition:all .12s}
+.btn-export:hover,.btn-export.filled{background:var(--ink);color:var(--paper)}
+.btn-export:disabled{opacity:.4;cursor:not-allowed}
+
+.sug-list{margin-top:10px;border-left:2px solid var(--accent);padding-left:12px;display:flex;flex-direction:column;gap:6px}
+.sug-item{font-size:12px;cursor:pointer;color:var(--ink);transition:color .12s;text-align:left;background:none;border:none;font-family:inherit;padding:2px 0;line-height:1.4}
+.sug-item:hover{color:var(--accent)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 20px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;letter-spacing:.1em;border-radius:2px;z-index:9999;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo" onclick="showPage('landing')">Data · Carousel · Studio</span>
+  <div class="nav-tabs">
+    <button class="nav-tab active" id="tab-landing" onclick="showPage('landing')">Inicio</button>
+    <button class="nav-tab" id="tab-studio" onclick="showPage('studio')">Studio →</button>
+  </div>
+</nav>
+
+<!-- LANDING -->
+<div class="page active" id="page-landing">
+  <div class="hero">
+    <p class="hero-tag">LinkedIn · IA Experta · Analítica de datos</p>
+    <h1 class="display">Carruseles que <em>consiguen</em><br>entrevistas.</h1>
+    <p class="hero-p">Genera carruseles técnicos sobre AUC-ROC, score de originación, SQL avanzado, feature engineering, A/B testing y todo lo que un analista debe publicar. IA con profundidad real, no texto genérico.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('studio')">Generar mi primer carrusel →</button>
+      <button class="btn-outline" onclick="document.getElementById('topics-anchor').scrollIntoView({behavior:'smooth'})">Ver temas</button>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature"><div class="feature-dot"></div><h3>IA técnicamente experta</h3><p>Cita AUC, PSI, KS, Gini, WOE, IV, MAPE. No genera texto vacío, genera conocimiento aplicado.</p></div>
+    <div class="feature"><div class="feature-dot"></div><h3>8 slides editoriales</h3><p>Hook · Contexto · 4 señales técnicas · Error común · Cierre con CTA. Estructura probada en LinkedIn.</p></div>
+    <div class="feature"><div class="feature-dot"></div><h3>Pie de post completo</h3><p>Hook punzante, análisis con referencias técnicas y CTA con pregunta concreta.</p></div>
+    <div class="feature"><div class="feature-dot"></div><h3>10 themes de diseño</h3><p>Dark Terminal, Dashboard BI, Neon Tech, Editorial, Newspaper y más.</p></div>
+    <div class="feature"><div class="feature-dot"></div><h3>Tu propia API key</h3><p>Usa Claude claude-sonnet-4-20250514 directamente. Tú controlas los costos y la privacidad.</p></div>
+    <div class="feature"><div class="feature-dot"></div><h3>Para cualquier analista</h3><p>Data Science · ML · BI · SQL · Python · R · Riesgo · Marketing analytics · Producto.</p></div>
+  </div>
+
+  <div class="topics-section" id="topics-anchor">
+    <p class="label-mono">01 · Temas</p>
+    <h2 style="font-size:clamp(28px,5vw,52px);font-weight:400;margin-top:12px;max-width:700px">Todo el universo del analista de datos, en un prompt.</h2>
+    <div class="topics-grid" id="topics-grid"></div>
+    <div style="margin-top:40px;text-align:center">
+      <button class="btn-primary" onclick="showPage('studio')">Abrir studio →</button>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 Data Carousel Studio</span>
+    <span>Hecho para analistas de datos</span>
+  </footer>
+</div>
+
+<!-- STUDIO -->
+<div class="page" id="page-studio">
+  <div class="studio-wrap">
+    <aside class="sidebar">
+
+      <div class="form-group">
+        <label class="form-label">🔑 API Key de Anthropic</label>
+        <div class="api-key-wrap">
+          <input type="password" id="inp-apikey" placeholder="sk-ant-api03-...">
+          <button class="btn-sm" onclick="toggleKey()">Ver</button>
+        </div>
+        <p style="font-size:10px;color:var(--muted);margin-top:6px;font-family:'JetBrains Mono','Courier New',monospace;line-height:1.5">Tu clave nunca se envía a ningún servidor propio.<br>Se guarda solo en tu navegador.</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">01 · Tema</label>
+        <textarea id="topic" rows="4" placeholder="Ej: cómo elegir entre regresión logística y gradient boosting para datos tabulares con alta cardinalidad"></textarea>
+        <div class="suggest-row">
+          <button class="btn-suggest" id="btn-s1" onclick="handleSuggest()">Sugerir 1 ⌁</button>
+          <button class="btn-suggest dark" id="btn-s6" onclick="handleSuggestMany()">Sugerir 6 temas</button>
+        </div>
+        <div id="suggestions-wrap"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Ideas rápidas</label>
+        <div class="quick-ideas" id="quick-ideas-wrap"></div>
+      </div>
+
+      <div class="cols-2">
+        <div class="form-group">
+          <label class="form-label">Idioma</label>
+          <select id="sel-lang"><option>Español</option><option>English</option><option>Português</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tono</label>
+          <select id="sel-tone"><option>Experto</option><option>Mentor</option><option>Provocador</option><option>Cercano</option></select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Audiencia</label>
+        <input type="text" id="inp-audience" value="Analistas de datos y data scientists">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Firma del autor</label>
+        <input type="text" id="inp-author" value="@tu_nombre">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Formato</label>
+        <div class="format-row">
+          <button class="format-btn active" id="fmt-portrait" onclick="setFormat('portrait')">Vertical 1080×1350</button>
+          <button class="format-btn" id="fmt-square" onclick="setFormat('square')">Cuadrado 1080×1080</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Tema visual</label>
+        <div class="theme-grid" id="theme-grid"></div>
+      </div>
+
+      <button class="btn-generate" id="btn-generate" onclick="handleGenerate()">Generar carrusel →</button>
+    </aside>
+
+    <section class="studio-main" id="studio-main">
+      <div class="empty-state">
+        <p class="label-mono">Vacío</p>
+        <h3>Escribe un tema y genera tu primer carrusel</h3>
+        <p>Ingresa tu API Key de Anthropic, escribe un tema técnico y la IA generará 8 slides con profundidad real: métricas, benchmarks y ejemplos aplicados.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TOPICS=[
+  {tag:"Modelos",h:"Score de originación",p:"Gini, KS, PSI, calibración y datos alternativos."},
+  {tag:"Riesgo",h:"Cobranza analítica",p:"Roll rate, RPC, mejor canal y hora, propensión al pago."},
+  {tag:"ML",h:"Regresión logística vs XGBoost",p:"WOE, IV, SHAP, trade-offs interpretabilidad vs performance."},
+  {tag:"Experimentos",h:"A/B testing riguroso",p:"Tamaño muestral, p-value, efecto mínimo detectable, errores tipo I/II."},
+  {tag:"SQL",h:"Window functions avanzadas",p:"LEAD, LAG, cohortes, retention analysis, rolling averages."},
+  {tag:"Python",h:"Feature engineering",p:"Encoding, binning, interacciones, target encoding, leakage."},
+  {tag:"MLOps",h:"Monitoreo de modelos",p:"Data drift, PSI > 0.25, alertas automáticas y recalibración."},
+  {tag:"BI",h:"DAX para analistas",p:"Medidas, contexto de filtro, time intelligence, CALCULATE."},
+  {tag:"Stats",h:"Causalidad vs correlación",p:"DAGs, variables confusoras, experimentos naturales, RDD."},
+  {tag:"Producto",h:"Métricas norte y vanidad",p:"AARRR, North Star Metric, guardrail metrics, OKRs."},
+  {tag:"ML",h:"Overfitting y regularización",p:"L1/L2, dropout, early stopping, cross-validation k-fold."},
+  {tag:"Datos",h:"Data quality en producción",p:"Great Expectations, dbt tests, contratos de datos, SLAs."},
+];
+
+const QUICK_IDEAS=[
+  "AUC-ROC vs Gini: cuándo usar cada métrica de discriminación",
+  "SQL window functions para análisis de cohortes de retención",
+  "Feature engineering para modelos tabulares con alta cardinalidad",
+  "Backtesting de modelos de crédito con PSI e índice de estabilidad",
+  "Forecasting: Prophet vs ARIMA vs XGBoost, cuándo usar cada uno",
+  "Storytelling con datos para stakeholders no técnicos",
+];
+
+const THEMES=[
+  {id:"editorial",label:"Editorial",bg:"#f5f3ec",ink:"#111111",accent:"#e85d3a",serif:"Georgia,serif",mono:"'Courier New',monospace",border:"solid",pattern:"none"},
+  {id:"dark-terminal",label:"Dark Terminal",bg:"#0a0f0a",ink:"#00ff41",accent:"#00cc33",serif:"'Courier New',monospace",mono:"'Courier New',monospace",border:"dashed",pattern:"grid"},
+  {id:"dashboard-bi",label:"Dashboard BI",bg:"#0f1923",ink:"#e8f4fd",accent:"#00bcd4",serif:"'Helvetica Neue',sans-serif",mono:"'Courier New',monospace",border:"solid",pattern:"dots"},
+  {id:"corporate",label:"Corporate",bg:"#ffffff",ink:"#1a1a2e",accent:"#2563eb",serif:"'Helvetica Neue',sans-serif",mono:"'Courier New',monospace",border:"none",pattern:"none"},
+  {id:"newspaper",label:"Newspaper",bg:"#f7f3ea",ink:"#1a1a1a",accent:"#8b1a1a",serif:"Georgia,serif",mono:"'Courier New',monospace",border:"double",pattern:"none"},
+  {id:"neon-tech",label:"Neon Tech",bg:"#020617",ink:"#e0f7fa",accent:"#00e5ff",serif:"'Courier New',monospace",mono:"'Courier New',monospace",border:"solid",pattern:"grid"},
+  {id:"minimal-bw",label:"Minimal B&W",bg:"#ffffff",ink:"#000000",accent:"#000000",serif:"'Helvetica Neue',sans-serif",mono:"'Courier New',monospace",border:"solid",pattern:"none"},
+  {id:"amber-data",label:"Amber Data",bg:"#1c1007",ink:"#fef3c7",accent:"#f59e0b",serif:"Georgia,serif",mono:"'Courier New',monospace",border:"solid",pattern:"none"},
+  {id:"research",label:"Research",bg:"#fafafa",ink:"#1a1a1a",accent:"#3a5a40",serif:"Georgia,serif",mono:"'Courier New',monospace",border:"solid",pattern:"none"},
+  {id:"violet-data",label:"Violet Data",bg:"#1e1b4b",ink:"#ede9fe",accent:"#a78bfa",serif:"'Helvetica Neue',sans-serif",mono:"'Courier New',monospace",border:"solid",pattern:"dots"},
+];
+
+let currentFormat="portrait",currentTheme=THEMES[0],carousel=null,activeSlide=0,generating=false;
+
+function showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.getElementById('tab-'+p).classList.add('active');
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+function toggleKey(){
+  const i=document.getElementById('inp-apikey');
+  i.type=i.type==='password'?'text':'password';
+}
+function saveKey(){
+  const k=document.getElementById('inp-apikey').value.trim();
+  if(k){localStorage.setItem('anthropic_key',k);toast('API Key guardada en el navegador.');}
+}
+function setFormat(f){
+  currentFormat=f;
+  document.getElementById('fmt-portrait').classList.toggle('active',f==='portrait');
+  document.getElementById('fmt-square').classList.toggle('active',f==='square');
+  if(carousel)renderResult();
+}
+function getKey(){
+  const inp=document.getElementById('inp-apikey').value.trim();
+  if(inp)return inp;
+  return localStorage.getItem('anthropic_key')||'';
+}
+
+function initTopics(){
+  const g=document.getElementById('topics-grid');
+  TOPICS.forEach(t=>{
+    const d=document.createElement('div');d.className='topic-card';
+    d.innerHTML=`<div class="topic-tag">${t.tag}</div><div class="topic-h">${t.h}</div><p class="topic-p">${t.p}</p>`;
+    d.onclick=()=>{document.getElementById('topic').value=t.h;showPage('studio');};
+    g.appendChild(d);
+  });
+}
+function initQuickIdeas(){
+  const w=document.getElementById('quick-ideas-wrap');
+  QUICK_IDEAS.forEach(idea=>{
+    const b=document.createElement('button');b.className='idea-chip';b.textContent=idea;
+    b.onclick=()=>document.getElementById('topic').value=idea;
+    w.appendChild(b);
+  });
+}
+function initThemes(){
+  const g=document.getElementById('theme-grid');
+  THEMES.forEach(t=>{
+    const b=document.createElement('div');
+    b.className='theme-opt'+(t.id===currentTheme.id?' active':'');
+    b.id='theme-'+t.id;b.textContent=t.label;
+    b.style.cssText=`background:${t.bg};color:${t.ink};border-color:${t.id===currentTheme.id?t.accent:'#ccc'};font-size:10px`;
+    b.onclick=()=>{
+      currentTheme=t;
+      document.querySelectorAll('.theme-opt').forEach(x=>{x.classList.remove('active');x.style.borderColor='#ccc';});
+      b.classList.add('active');b.style.borderColor=t.accent;
+      if(carousel)renderResult();
+    };
+    g.appendChild(b);
+  });
+}
+
+async function callClaude(system,prompt,maxTokens=3500){
+  const key=getKey();
+  if(!key)throw new Error('Ingresa tu API Key de Anthropic primero.');
+  const res=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:maxTokens,system,messages:[{role:'user',content:prompt}]})
+  });
+  const data=await res.json();
+  if(data.error)throw new Error(data.error.message);
+  return data.content.map(b=>b.text||'').join('');
+}
+
+function buildSystem(){
+  const lang=document.getElementById('sel-lang').value;
+  const tone=document.getElementById('sel-tone').value;
+  const audience=document.getElementById('inp-audience').value;
+  const author=document.getElementById('inp-author').value;
+  return `Eres editor senior y analista cuantitativo especializado en carruseles de LinkedIn sobre analítica de datos. Escribes en ${lang} con tono ${tone} para: ${audience}.
+
+REGLAS DE PROFUNDIDAD TÉCNICA (obligatorias):
+- Cita métricas concretas: AUC-ROC, Gini, KS, PSI, WOE, IV, MAPE, RMSE, p-value, intervalos de confianza, lift, precision@k, F1, log-loss.
+- Nombra técnicas reales: regresión logística, XGBoost, LightGBM, SHAP, LIME, bootstrap, cross-validation, champion-challenger, backtesting, cohortes, window functions, CTEs, feature stores, data contracts, dbt, Great Expectations.
+- Incluye al menos 1 número concreto o benchmark por slide del núcleo (ej: "PSI > 0.25 indica drift severo", "AUC > 0.75 mínimo aceptable en crédito", "p-value < 0.05 para significancia estadística").
+- Distingue causa de correlación. Señala supuestos y trade-offs. Critica prácticas comunes.
+- CERO frases vacías: nada de "los datos son el nuevo petróleo", "tomar decisiones basadas en datos", "en el mundo actual".
+
+ESTRUCTURA exacta de 8 slides:
+1) HOOK: afirmación contraintuitiva con cifra fuerte (máx 12 palabras en título).
+2) CONTEXTO: el problema real con dato concreto o ejemplo de industria.
+3-6) NÚCLEO: 4 técnicas/señales accionables. Cada una: métrica + ejemplo aplicado + advertencia o límite del método.
+7) ERROR COMÚN: mito técnico o sesgo con explicación de por qué falla en producción.
+8) CIERRE: síntesis de 3 takeaways + CTA con pregunta concreta + firma ${author}.
+
+Cada body: 3-5 frases densas, máximo 380 caracteres.
+Pie de post: hook con dato (1 frase), análisis 4-6 frases con referencias técnicas, CTA con pregunta concreta.
+Hashtags: 12-15, minúsculas, sin #, mezcla nicho + descubrimiento.
+Sin emojis. Sin markdown dentro del JSON.
+
+Devuelve SOLO JSON válido con esta estructura exacta:
+{
+  "research": "5-7 frases con métricas, benchmarks y técnicas que sustentan el carrusel",
+  "angle": "ángulo editorial específico y no obvio en una frase",
+  "slides": [
+    {"kicker":"HOOK","title":"título fuerte con cifra","body":"3-5 frases densas con métrica+ejemplo+matiz"}
+  ],
+  "caption": {"hook":"...","body":"...","cta":"..."},
+  "hashtags": ["hashtag1","hashtag2"]
+}
+Exactamente 8 slides. Sin texto fuera del JSON.`;
+}
+
+async function handleSuggest(){
+  const btn=document.getElementById('btn-s1');
+  btn.disabled=true;btn.textContent='Pensando…';
+  try{
+    const seed=document.getElementById('topic').value;
+    const lang=document.getElementById('sel-lang').value;
+    const audience=document.getElementById('inp-audience').value;
+    const text=await callClaude(
+      `Sugieres temas de carrusel de LinkedIn sobre analítica de datos para: ${audience}. Devuelve UNA sola idea en ${lang}, con ángulo accionable, métrica o técnica específica. Sin prefijos ni explicaciones, solo la idea en una frase.`,
+      seed?`Pista del usuario: ${seed}. Sugiere un tema diferente pero relacionado con más especificidad técnica.`:'Sugiere un tema técnico y específico sobre analítica de datos con una métrica o técnica concreta.',
+      200
+    );
+    document.getElementById('topic').value=text.trim().replace(/^[-•"'`]/,'').trim();
+    toast('Tema sugerido.');
+  }catch(e){toast('Error: '+e.message);}
+  finally{btn.disabled=false;btn.textContent='Sugerir 1 ⌁';}
+}
+
+async function handleSuggestMany(){
+  const btn=document.getElementById('btn-s6');
+  btn.disabled=true;btn.textContent='Pensando…';
+  document.getElementById('suggestions-wrap').innerHTML='';
+  try{
+    const seed=document.getElementById('topic').value;
+    const lang=document.getElementById('sel-lang').value;
+    const text=await callClaude(
+      `Sugieres 6 temas variados de carruseles de LinkedIn sobre analítica de datos (data science, ML, BI, SQL, Python, estadística, experimentación, ingeniería de datos, riesgo, producto). En ${lang}. Cada tema: concreto, con ángulo claro y una métrica o técnica específica. Sin emojis. Sin numeración.`,
+      `${seed?`Pista: ${seed}.\n`:''}Devuelve exactamente 6 ideas, una por línea, sin numeración ni viñetas, sin prefijos. Cada una en una sola frase.`,
+      500
+    );
+    const topics=text.split(/\r?\n/).map(l=>l.replace(/^[\s\d\.\-•)]+/,'').trim()).filter(l=>l.length>10).slice(0,6);
+    if(topics.length){
+      const div=document.createElement('div');div.className='sug-list';
+      const lbl=document.createElement('p');lbl.className='label-mono';lbl.style.marginBottom='6px';lbl.textContent='Sugerencias';
+      div.appendChild(lbl);
+      topics.forEach(t=>{
+        const b=document.createElement('button');b.className='sug-item';b.textContent='→ '+t;
+        b.onclick=()=>{document.getElementById('topic').value=t;document.getElementById('suggestions-wrap').innerHTML='';};
+        div.appendChild(b);
+      });
+      document.getElementById('suggestions-wrap').appendChild(div);
+    }
+  }catch(e){toast('Error: '+e.message);}
+  finally{btn.disabled=false;btn.textContent='Sugerir 6 temas';}
+}
+
+async function handleGenerate(){
+  const topic=document.getElementById('topic').value.trim();
+  if(!topic){toast('Escribe un tema para generar el carrusel.');return;}
+  if(!getKey()){toast('Ingresa tu API Key de Anthropic primero.');return;}
+  if(generating)return;
+  generating=true;
+  const btn=document.getElementById('btn-generate');
+  btn.disabled=true;btn.textContent='Investigando y escribiendo…';
+  const main=document.getElementById('studio-main');
+  main.innerHTML=`<div class="loading-state"><div class="loading-bar"><div class="loading-fill"></div></div><p class="label-mono" style="margin-top:8px">Investigando el ángulo técnico…</p><p style="font-size:13px;color:var(--muted);margin-top:6px">Esto tarda 15–30 segundos. La IA está generando contenido con profundidad real.</p></div>`;
+  try{
+    const raw=await callClaude(buildSystem(),`Tema: ${topic}\n\nAntes de escribir, identifica mentalmente: 3 métricas clave del tema, 2 técnicas/modelos asociados, 1 error frecuente en producción y 1 benchmark numérico concreto. Úsalos distribuidos en los 8 slides.`);
+    const cleaned=raw.replace(/```json/gi,'').replace(/```/g,'').trim();
+    const first=cleaned.indexOf('{'),last=cleaned.lastIndexOf('}');
+    if(first<0)throw new Error('La IA no devolvió JSON válido. Intenta de nuevo con un tema más específico.');
+    carousel=JSON.parse(cleaned.slice(first,last+1));
+    if(!carousel.slides||carousel.slides.length<2)throw new Error('Respuesta incompleta. Intenta de nuevo.');
+    const fallback={kicker:'SEÑAL',title:'Aplica este marco a tu contexto',body:'Adapta cada técnica a los datos disponibles. La validación en cohortes y el monitoreo continuo determinan si el modelo agrega valor real en producción.'};
+    while(carousel.slides.length<8)carousel.slides.push(fallback);
+    carousel.slides=carousel.slides.slice(0,8);
+    activeSlide=0;
+    renderResult();
+    toast('Carrusel generado.');
+  }catch(e){
+    main.innerHTML=`<div class="empty-state"><p class="label-mono" style="color:var(--accent)">Error</p><h3>${e.message}</h3><p>Verifica tu API Key y tu conexión, luego intenta de nuevo.</p></div>`;
+  }finally{
+    generating=false;btn.disabled=false;btn.textContent='Generar carrusel →';
+  }
+}
+
+function getW(){return currentFormat==='portrait'?1080:1080;}
+function getH(){return currentFormat==='portrait'?1350:1080;}
+function getScale(){return currentFormat==='portrait'?0.37:0.44;}
+function getPad(){return currentFormat==='square'?72:96;}
+
+function renderSlideHTML(slide,index,total,th,w,h,pad){
+  const isCover=index===0,isLast=index===total-1;
+  const isSquare=w===h;
+  const coverSize=isSquare?72:88;
+  const innerSize=isSquare?50:64;
+  const bodySize=isSquare?23:27;
+  const borderTop=th.border==='none'?'none':th.border==='double'?`5px double ${th.ink}`:th.border==='dashed'?`2px dashed ${th.ink}`:`2px solid ${th.ink}`;
+  const patStyle=th.pattern==='grid'?`background-image:linear-gradient(${th.ink}44 1px,transparent 1px),linear-gradient(90deg,${th.ink}44 1px,transparent 1px);background-size:48px 48px;`:th.pattern==='dots'?`background-image:radial-gradient(${th.ink}33 1.5px,transparent 1.5px);background-size:28px 28px;`:'';
+  const words=slide.title?slide.title.split(' '):[''];
+  const accent=words.slice(-2).join(' ');
+  const rest=words.slice(0,-2).join(' ');
+  const author=document.getElementById('inp-author').value||'@autor';
+  return `<div style="width:${w}px;height:${h}px;padding:${pad}px;background:${th.bg};color:${th.ink};font-family:${th.serif};position:relative;overflow:hidden;display:flex;flex-direction:column;flex-shrink:0">
+  ${patStyle?`<div style="position:absolute;inset:0;opacity:.06;pointer-events:none;${patStyle}"></div>`:''}
+  <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:18px;height:18px;background:${th.accent}"></div>
+      <span style="font-family:${th.mono};font-size:13px;letter-spacing:.2em;text-transform:uppercase">${th.label.toUpperCase()}</span>
+    </div>
+    <span style="font-family:${th.mono};font-size:13px;letter-spacing:.2em;opacity:.5">${String(index+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}</span>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;margin-top:${isSquare?40:56}px;position:relative;z-index:1">
+    <span style="font-family:${th.mono};font-size:14px;letter-spacing:.25em;text-transform:uppercase;color:${th.accent}">${slide.kicker||'SLIDE'}</span>
+    <h2 style="font-family:${th.serif};font-size:${isCover?coverSize:innerSize}px;line-height:.96;font-weight:700;margin-top:18px;max-width:${w-pad*2-40}px">
+      ${isCover&&rest?`${rest} <span style="color:${th.accent}">${accent}</span>`:slide.title||''}
+    </h2>
+    <p style="font-size:${bodySize}px;line-height:1.45;margin-top:${isSquare?18:28}px;max-width:${w-pad*2}px;opacity:.82;font-family:${th.serif}">${slide.body||''}</p>
+    ${isLast?`<div style="display:inline-flex;align-items:center;margin-top:${isSquare?20:36}px;padding:16px 24px;border:2px solid ${th.ink}"><span style="font-family:${th.mono};font-size:16px;letter-spacing:.2em;text-transform:uppercase">Guarda · Comparte · Sígueme</span></div>`:''}
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;padding-top:18px;border-top:${borderTop};margin-top:${isSquare?16:28}px;position:relative;z-index:1">
+    <span style="font-family:${th.mono};font-size:13px;letter-spacing:.2em;text-transform:uppercase">${author}</span>
+    <span style="font-family:${th.mono};font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.5">Data · Carousel</span>
+  </div>
+</div>`;
+}
+
+function renderResult(){
+  const main=document.getElementById('studio-main');
+  const w=getW(),h=getH(),scale=getScale(),pad=getPad(),th=currentTheme;
+  let html='';
+  if(carousel.angle||carousel.research){
+    html+=`<div class="research-box"><p class="label-mono">Ángulo editorial</p><p class="research-angle">${carousel.angle||''}</p><p class="label-mono" style="margin-top:14px">Investigación técnica</p><p class="research-text">${carousel.research||''}</p></div>`;
+  }
+  html+=`<div class="export-row"><button class="btn-export" onclick="copyCaption()">Copiar pie de post</button></div>`;
+  html+=`<div class="slide-nav">`;
+  carousel.slides.forEach((_,i)=>{html+=`<button class="slide-thumb${i===activeSlide?' active':''}" onclick="setSlide(${i})">${String(i+1).padStart(2,'0')}</button>`;});
+  html+=`</div>`;
+  html+=`<div class="slide-preview-wrap" id="slide-preview-wrap" style="width:${Math.round(w*scale)}px;height:${Math.round(h*scale)}px"><div class="slide-canvas" id="slide-canvas" style="transform:scale(${scale});width:${w}px;height:${h}px;transform-origin:top left">${renderSlideHTML(carousel.slides[activeSlide],activeSlide,carousel.slides.length,th,w,h,pad)}</div></div>`;
+  const cap=carousel.caption||{};
+  const tags=(carousel.hashtags||[]).map(t=>`#${t}`).join(' ');
+  html+=`<div class="caption-box"><div class="caption-top"><p class="label-mono">Pie de post</p><button class="btn-export" onclick="copyCaption()">Copiar</button></div><p class="caption-hook">${cap.hook||''}</p><p class="caption-body">${cap.body||''}</p><p class="caption-cta">${cap.cta||''}</p><p class="caption-tags">${tags}</p></div>`;
+  html+=`<div style="position:absolute;left:-99999px;top:0;pointer-events:none" aria-hidden="true" id="export-slides">`;
+  carousel.slides.forEach((s,i)=>{html+=`<div id="eslide-${i}" style="display:inline-block">${renderSlideHTML(s,i,carousel.slides.length,th,w,h,pad)}</div>`;});
+  html+=`</div>`;
+  main.innerHTML=html;
+}
+
+function setSlide(i){
+  activeSlide=i;
+  const w=getW(),h=getH(),scale=getScale(),pad=getPad(),th=currentTheme;
+  document.querySelectorAll('.slide-thumb').forEach((b,idx)=>b.classList.toggle('active',idx===i));
+  const canv=document.getElementById('slide-canvas');
+  if(canv){canv.innerHTML=renderSlideHTML(carousel.slides[i],i,carousel.slides.length,th,w,h,pad);}
+}
+
+function copyCaption(){
+  if(!carousel)return;
+  const cap=carousel.caption||{};
+  const tags=(carousel.hashtags||[]).map(t=>`#${t}`).join(' ');
+  const text=[cap.hook,cap.body,cap.cta,tags].filter(Boolean).join('\n\n');
+  navigator.clipboard.writeText(text).then(()=>toast('Copiado al portapapeles.')).catch(()=>toast('No se pudo copiar. Copia manualmente.'));
+}
+
+// Restore saved key
+const savedKey=localStorage.getItem('anthropic_key');
+if(savedKey)document.getElementById('inp-apikey').value=savedKey;
+
+initTopics();
+initQuickIdeas();
+initThemes();
+</script>
+</body>
+</html>
